@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FunPlay - Games & Movies</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Arial,sans-serif;
+    background:#080b16;
+    color:white;
+}
+header{
+    background:linear-gradient(135deg,#6c2cff,#ff2f92);
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.logo{font-size:25px;font-weight:bold}
+button{
+    border:0;
+    padding:11px 17px;
+    border-radius:10px;
+    background:#7c3cff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+.container{padding:20px;max-width:1200px;margin:auto}
+.hero{
+    text-align:center;
+    padding:45px 15px;
+}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{color:#bbb;font-size:17px}
+
+.section-title{
+    margin:25px 0 15px;
+    font-size:25px;
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+.card{
+    background:#121729;
+    border:1px solid #252c45;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transition:.2s;
+}
+.card:hover{transform:translateY(-4px)}
+.icon{font-size:45px;margin-bottom:10px}
+.card h3{margin-bottom:12px}
+
+.movie{
+    background:#121729;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+}
+.movie video{
+    width:100%;
+    max-height:450px;
+    border-radius:12px;
+    background:#000;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+}
+.modal-box{
+    width:92%;
+    max-width:420px;
+    background:#151a2b;
+    padding:25px;
+    border-radius:18px;
+}
+.modal-box h2{text-align:center;margin-bottom:20px}
+input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border-radius:9px;
+    border:1px solid #39415e;
+    background:#090d19;
+    color:white;
+}
+.close{
+    float:right;
+    background:#333;
+    padding:6px 10px;
+}
+#gameArea{
+    display:none;
+    margin-top:20px;
+    background:#101525;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+.game-screen{
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+.big{
+    font-size:45px;
+}
+footer{
+    text-align:center;
+    padding:35px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 FunPlay</div>
+    <button onclick="openLogin()">Login / Sign Up</button>
+</header>
+
+<div class="container">
+
+<section class="hero">
+    <h1>🎮 FunPlay</h1>
+    <p>Games खेलो • Videos देखो • बिना Download के मज़ा लो</p>
+</section>
+
+<h2 class="section-title">🎮 12+ Games</h2>
+
+<div class="games">
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Guess Number</h3>
+<button onclick="startGame('guess')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">✂️</div>
+<h3>Rock Paper Scissors</h3>
+<button onclick="startGame('rps')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🪙</div>
+<h3>Coin Toss</h3>
+<button onclick="startGame('coin')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🎲</div>
+<h3>Dice Roll</h3>
+<button onclick="startGame('dice')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🔢</div>
+<h3>Even or Odd</h3>
+<button onclick="startGame('evenodd')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Fast Click</h3>
+<button onclick="startGame('click')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Math Quiz</h3>
+<button onclick="startGame('math')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🔤</div>
+<h3>Word Guess</h3>
+<button onclick="startGame('word')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🎰</div>
+<h3>Lucky Number</h3>
+<button onclick="startGame('lucky')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🟢</div>
+<h3>Color Challenge</h3>
+<button onclick="startGame('color')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">⏱️</div>
+<h3>Reaction Test</h3>
+<button onclick="startGame('reaction')">Play</button>
+</div>
+
+<div class="card">
+<div class="icon">🧩</div>
+<h3>Memory Game</h3>
+<button onclick="startGame('memory')">Play</button>
+</div>
+
+</div>
+
+<div id="gameArea">
+    <button onclick="closeGame()">✖ Close</button>
+    <div id="gameScreen" class="game-screen"></div>
+</div>
+
+<h2 class="section-title">
